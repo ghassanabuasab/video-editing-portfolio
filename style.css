@@ -137,13 +137,6 @@ button {
   white-space: nowrap;
 }
 
-.timecode {
-  color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-}
-
 .site-nav {
   display: flex;
   gap: clamp(12px, 2.5vw, 32px);
@@ -795,10 +788,6 @@ button {
 }
 
 @media (max-width: 560px) {
-  .timecode {
-    display: none;
-  }
-
   .gallery-grid {
     grid-template-columns: minmax(0, 1fr);
   }

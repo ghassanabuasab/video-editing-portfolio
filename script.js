@@ -40,9 +40,6 @@ const PROJECTS = {
   ],
 };
 
-const reelSeconds = 60;
-const framesPerSecond = 24;
-
 const tabs = [...document.querySelectorAll('.tab')];
 const panel = document.getElementById('gallery-panel');
 const grid = document.getElementById('gallery-grid');
@@ -50,7 +47,6 @@ const player = document.getElementById('player');
 const playerTitle = document.getElementById('player-title');
 const playerFrame = document.getElementById('player-frame');
 const playerClose = document.getElementById('player-close');
-const timecode = document.getElementById('timecode');
 const scrollProgress = document.getElementById('scroll-progress');
 const tracks = document.getElementById('tracks');
 
@@ -138,19 +134,10 @@ function openPlayer(project, category) {
   player.showModal();
 }
 
-// The page acts as a 60-second timeline: scrolling moves the playhead.
+// Scrolling fills the progress bar under the header.
 function updatePlayhead() {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
-  const totalFrames = Math.round(progress * reelSeconds * framesPerSecond);
-  const pad = (value) => String(value).padStart(2, '0');
-
-  const frames = totalFrames % framesPerSecond;
-  const totalSeconds = Math.floor(totalFrames / framesPerSecond);
-  const seconds = totalSeconds % 60;
-  const minutes = Math.floor(totalSeconds / 60);
-
-  timecode.textContent = `00:${pad(minutes)}:${pad(seconds)}:${pad(frames)}`;
   scrollProgress.style.transform = `scaleX(${progress})`;
 }
 
