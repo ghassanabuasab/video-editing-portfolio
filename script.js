@@ -10,25 +10,25 @@ const PLACEHOLDER_VIDEO = 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?re
 const PROJECTS = {
   vertical: [
     {
-      title: '1',
+      title: 'Short Video 1',
       duration: '0:37',
       video: 'https://www.youtube-nocookie.com/embed/ya8OjAhfYRU?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/ya8OjAhfYRU/oar2.jpg',
     },
     {
-      title: '2',
+      title: 'Short Video 2',
       duration: '0:14',
       video: 'https://www.youtube-nocookie.com/embed/FN65_Uy7Yec?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/FN65_Uy7Yec/oar2.jpg',
     },
     {
-      title: '3',
+      title: 'Short Video 3',
       duration: '0:20',
       video: 'https://www.youtube-nocookie.com/embed/PruQpjVu2ac?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/PruQpjVu2ac/oar2.jpg',
     },
     {
-      title: '4',
+      title: 'Short Video 4',
       duration: '0:37',
       video: 'https://www.youtube-nocookie.com/embed/KJC5RUXO8DM?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/KJC5RUXO8DM/oar2.jpg',
