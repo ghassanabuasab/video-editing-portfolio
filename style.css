@@ -594,6 +594,25 @@ button {
   border-top: 1px solid var(--color-line);
 }
 
+.about-photo {
+  display: block;
+  width: min(100%, 360px);
+  margin-bottom: 32px;
+}
+
+.about-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  box-shadow:
+    -16px 16px 56px rgba(137, 207, 240, 0.14),
+    16px -16px 56px rgba(200, 182, 255, 0.16);
+}
+
 .about-bio p:not(.eyebrow) {
   margin-top: 16px;
   max-width: 56ch;
