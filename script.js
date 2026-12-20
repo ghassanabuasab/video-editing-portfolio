@@ -12,6 +12,8 @@ const PROJECTS = {
     {
       title: 'Restaurant Review',
       format: 'Food reel · host on camera with food B-roll',
+      titleAr: 'مراجعة مطعم',
+      formatAr: 'ريل طعام · مقدّم أمام الكاميرا مع لقطات للأكل',
       duration: '0:37',
       video: 'https://www.youtube-nocookie.com/embed/ya8OjAhfYRU?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/ya8OjAhfYRU/oar2.jpg',
@@ -19,6 +21,8 @@ const PROJECTS = {
     {
       title: 'Dessert Shop Promo',
       format: 'Brand reel · Arabic sweets, kitchen to plate',
+      titleAr: 'إعلان محل حلويات',
+      formatAr: 'ريل لعلامة تجارية · حلويات عربية من المطبخ إلى الصحن',
       duration: '0:14',
       video: 'https://www.youtube-nocookie.com/embed/FN65_Uy7Yec?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/FN65_Uy7Yec/oar2.jpg',
@@ -26,6 +30,8 @@ const PROJECTS = {
     {
       title: 'Stay & Play Promo',
       format: 'Venue reel · entertainment spot',
+      titleAr: 'إعلان Stay & Play',
+      formatAr: 'ريل لمكان ترفيهي',
       duration: '0:20',
       video: 'https://www.youtube-nocookie.com/embed/PruQpjVu2ac?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/PruQpjVu2ac/oar2.jpg',
@@ -33,12 +39,123 @@ const PROJECTS = {
     {
       title: 'Inside the Kitchen',
       format: 'Behind the scenes · from fresh milk to packed trays',
+      titleAr: 'من داخل المطبخ',
+      formatAr: 'كواليس · من الحليب الطازج إلى الصواني الجاهزة',
       duration: '0:37',
       video: 'https://www.youtube-nocookie.com/embed/KJC5RUXO8DM?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/KJC5RUXO8DM/oar2.jpg',
     },
   ],
 };
+
+// Page text in both languages. Each key matches a data-i18n (text) or
+// data-i18n-aria (aria-label) attribute in index.html.
+const TEXT = {
+  en: {
+    pageTitle: 'Ghassan Abuasab | Video Editor',
+    skip: 'Skip to content',
+    brand: 'Ghassan Abuasab',
+    navLabel: 'Primary',
+    navWork: 'Work',
+    navAbout: 'About',
+    navContact: 'Contact',
+    role: 'Video editor',
+    firstName: 'Ghassan',
+    lastName: 'Abuasab',
+    tagline: 'Every frame earns its place.',
+    viewWork: 'View work',
+    getInTouch: 'Get in touch',
+    showreel: 'Showreel',
+    showreelLabel: 'Showreel, 2 minutes 5 seconds',
+    seq1: 'Seq 01',
+    workTitle: 'Selected work',
+    tabsLabel: 'Filter work by category',
+    tabVertical: 'Vertical/Short-Form',
+    seq2: 'Seq 02',
+    aboutTitle: 'About',
+    aboutLead: "I find the rhythm in the footage, then cut until nothing is left that the story doesn't need.",
+    aboutBody: "I'm Ghassan Abuasab, a video editor. Watch the showreel and short-form work on this page, then get in touch about your next project.",
+    stackTitle: 'Tech stack',
+    noteEditorial: 'Editorial',
+    noteMotion: 'Motion and compositing',
+    noteColor: 'Color grading',
+    endCard: 'End card',
+    contactTitle: "Got footage? Let's cut.",
+    copyright: '© Ghassan Abuasab',
+    backToTop: 'Back to top',
+    close: 'Close',
+    play: 'Play',
+  },
+  ar: {
+    pageTitle: 'غسان أبوعصب | مونتير فيديو',
+    skip: 'انتقل إلى المحتوى',
+    brand: 'غسان أبوعصب',
+    navLabel: 'القائمة الرئيسية',
+    navWork: 'الأعمال',
+    navAbout: 'نبذة',
+    navContact: 'تواصل',
+    role: 'مونتير فيديو',
+    firstName: 'غسان',
+    lastName: 'أبوعصب',
+    tagline: 'كل لقطة تستحق مكانها.',
+    viewWork: 'شاهد الأعمال',
+    getInTouch: 'تواصل معي',
+    showreel: 'الشوريل',
+    showreelLabel: 'الشوريل، دقيقتان و5 ثوانٍ',
+    seq1: 'مشهد 01',
+    workTitle: 'أعمال مختارة',
+    tabsLabel: 'تصفية الأعمال حسب النوع',
+    tabVertical: 'فيديوهات قصيرة',
+    seq2: 'مشهد 02',
+    aboutTitle: 'نبذة عني',
+    aboutLead: 'أبحث عن إيقاع اللقطات، ثم أقصّ حتى لا يبقى إلا ما تحتاجه القصة.',
+    aboutBody: 'أنا غسان أبوعصب، مونتير فيديو. شاهد الشوريل والفيديوهات القصيرة في هذه الصفحة، ثم تواصل معي بخصوص مشروعك القادم.',
+    stackTitle: 'الأدوات',
+    noteEditorial: 'المونتاج',
+    noteMotion: 'موشن جرافيك ودمج',
+    noteColor: 'تصحيح الألوان',
+    endCard: 'شارة النهاية',
+    contactTitle: 'عندك لقطات؟ خلّينا نبدأ.',
+    copyright: '© غسان أبوعصب',
+    backToTop: 'العودة للأعلى',
+    close: 'إغلاق',
+    play: 'تشغيل',
+  },
+};
+
+const langToggle = document.getElementById('lang-toggle');
+let currentLang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+
+// The project's title or format in the current language.
+function localized(project, field) {
+  return (currentLang === 'ar' && project[`${field}Ar`]) || project[field];
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  const text = TEXT[lang];
+  const root = document.documentElement;
+  root.lang = lang;
+  root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = text.pageTitle;
+
+  document.querySelectorAll('[data-i18n]').forEach((element) => {
+    element.textContent = text[element.dataset.i18n];
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach((element) => {
+    element.setAttribute('aria-label', text[element.dataset.i18nAria]);
+  });
+
+  // The button offers the other language, written in that language.
+  const isArabic = lang === 'ar';
+  langToggle.textContent = isArabic ? 'EN' : 'عربي';
+  langToggle.lang = isArabic ? 'en' : 'ar';
+  langToggle.setAttribute('aria-label', isArabic ? 'Read the site in English' : 'اقرأ الموقع بالعربية');
+
+  try { localStorage.setItem('lang', lang); } catch (error) { /* private mode */ }
+  const activeTab = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true');
+  if (activeTab) selectCategory(activeTab);
+}
 
 const tabs = [...document.querySelectorAll('.tab')];
 const panel = document.getElementById('gallery-panel');
@@ -65,7 +182,9 @@ function createCard(project, category, index) {
   const card = document.createElement('button');
   card.className = 'card';
   card.type = 'button';
-  card.setAttribute('aria-label', `Play ${project.title}, ${project.format}, ${project.duration}`);
+  const title = localized(project, 'title');
+  const format = localized(project, 'format');
+  card.setAttribute('aria-label', `${TEXT[currentLang].play} ${title}, ${format}, ${project.duration}`);
   card.addEventListener('click', () => openPlayer(project, category));
 
   const thumb = createSpan('thumb');
@@ -81,7 +200,7 @@ function createCard(project, category, index) {
   }
   thumb.append(createSpan('thumb-play'), createSpan('thumb-duration', project.duration));
 
-  card.append(thumb, createSpan('card-title', project.title), createSpan('card-format', project.format));
+  card.append(thumb, createSpan('card-title', title), createSpan('card-format', format));
   item.append(card);
   return item;
 }
@@ -123,12 +242,12 @@ function openPlayer(project, category) {
 
   const iframe = document.createElement('iframe');
   iframe.src = url.href;
-  iframe.title = project.title;
+  iframe.title = localized(project, 'title');
   iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   iframe.referrerPolicy = 'strict-origin-when-cross-origin';
   iframe.allowFullscreen = true;
 
-  playerTitle.textContent = project.title;
+  playerTitle.textContent = localized(project, 'title');
   player.dataset.category = category;
   playerFrame.replaceChildren(iframe);
   player.showModal();
@@ -178,6 +297,9 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.getElementById('showreel').play();
 }
 
+langToggle.addEventListener('click', () => setLanguage(currentLang === 'ar' ? 'en' : 'ar'));
+
 selectCategory(document.getElementById('tab-vertical'));
+if (currentLang === 'ar') setLanguage('ar');
 updatePlayhead();
 revealTracks();

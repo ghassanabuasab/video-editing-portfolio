@@ -1,9 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ghassan Abuasab | Video Editor</title>
+  <script>
+    // Set the language before the page draws, so Arabic visitors never see the layout flip.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('lang'); } catch (e) {}
+      if (lang === 'ar') {
+        document.documentElement.lang = 'ar';
+        document.documentElement.dir = 'rtl';
+      }
+    })();
+  </script>
   <meta name="description" content="Portfolio of video editor Ghassan Abuasab: showreel and short-form work.">
   <meta name="theme-color" content="#000000">
   <meta property="og:title" content="Ghassan Abuasab | Video Editor">
@@ -21,34 +32,37 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%2389cff0'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Cairo:wght@400..900&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="site-header">
-    <a class="brand" href="#top">Ghassan Abuasab</a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <a class="brand" href="#top" data-i18n="brand">Ghassan Abuasab</a>
+    <div class="header-end">
+      <nav class="site-nav" aria-label="Primary" data-i18n-aria="navLabel">
+        <a href="#work" data-i18n="navWork">Work</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <button class="lang-toggle" id="lang-toggle" type="button" lang="ar" aria-label="اقرأ الموقع بالعربية">عربي</button>
+    </div>
     <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Video editor</p>
+        <p class="eyebrow" data-i18n="role">Video editor</p>
         <h1 class="hero-title" id="hero-title">
-          <span>Ghassan</span>
-          <span>Abuasab</span>
+          <span data-i18n="firstName">Ghassan</span>
+          <span data-i18n="lastName">Abuasab</span>
         </h1>
-        <p class="hero-tagline">Every frame earns its place.</p>
+        <p class="hero-tagline" data-i18n="tagline">Every frame earns its place.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#work">View work</a>
-          <a class="button button-ghost" href="#contact">Get in touch</a>
+          <a class="button button-primary" href="#work" data-i18n="viewWork">View work</a>
+          <a class="button button-ghost" href="#contact" data-i18n="getInTouch">Get in touch</a>
         </div>
       </div>
 
@@ -59,6 +73,7 @@
             src="showreel.mp4"
             poster="images/showreel-poster.jpg"
             aria-label="Showreel, 2 minutes 5 seconds"
+            data-i18n-aria="showreelLabel"
             controls
             muted
             loop
@@ -66,20 +81,20 @@
             preload="metadata"></video>
         </div>
         <figcaption>
-          <span>Showreel</span>
-          <span>00:02:05:34</span>
+          <span data-i18n="showreel">Showreel</span>
+          <span dir="ltr">00:02:05:34</span>
         </figcaption>
       </figure>
     </section>
 
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="section-head">
-        <p class="eyebrow">Seq 01</p>
-        <h2 class="section-title" id="work-title">Selected work</h2>
+        <p class="eyebrow" data-i18n="seq1">Seq 01</p>
+        <h2 class="section-title" id="work-title" data-i18n="workTitle">Selected work</h2>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="Filter work by category">
-        <button class="tab" role="tab" type="button" id="tab-vertical" data-category="vertical" aria-selected="true" aria-controls="gallery-panel">Vertical/Short-Form</button>
+      <div class="tabs" role="tablist" aria-label="Filter work by category" data-i18n-aria="tabsLabel">
+        <button class="tab" role="tab" type="button" id="tab-vertical" data-category="vertical" aria-selected="true" aria-controls="gallery-panel" data-i18n="tabVertical">Vertical/Short-Form</button>
       </div>
 
       <div id="gallery-panel" role="tabpanel" aria-labelledby="tab-vertical">
@@ -89,14 +104,14 @@
 
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="about-bio">
-        <p class="eyebrow">Seq 02</p>
-        <h2 class="section-title" id="about-title">About</h2>
-        <p class="about-lead">I find the rhythm in the footage, then cut until nothing is left that the story doesn't need.</p>
-        <p>I'm Ghassan Abuasab, a video editor. Watch the showreel and short-form work on this page, then get in touch about your next project.</p>
+        <p class="eyebrow" data-i18n="seq2">Seq 02</p>
+        <h2 class="section-title" id="about-title" data-i18n="aboutTitle">About</h2>
+        <p class="about-lead" data-i18n="aboutLead">I find the rhythm in the footage, then cut until nothing is left that the story doesn't need.</p>
+        <p data-i18n="aboutBody">I'm Ghassan Abuasab, a video editor. Watch the showreel and short-form work on this page, then get in touch about your next project.</p>
       </div>
 
       <div class="about-stack">
-        <h3 class="stack-title">Tech stack</h3>
+        <h3 class="stack-title" data-i18n="stackTitle">Tech stack</h3>
         <ul class="tracks" id="tracks">
           <li class="track">
             <span class="track-id" aria-hidden="true">V1</span>
@@ -106,7 +121,7 @@
                 <span class="clip-name">Premiere Pro</span>
               </div>
             </div>
-            <p class="track-note">Editorial</p>
+            <p class="track-note" data-i18n="noteEditorial">Editorial</p>
           </li>
           <li class="track">
             <span class="track-id" aria-hidden="true">V2</span>
@@ -116,7 +131,7 @@
                 <span class="clip-name">After Effects</span>
               </div>
             </div>
-            <p class="track-note">Motion and compositing</p>
+            <p class="track-note" data-i18n="noteMotion">Motion and compositing</p>
           </li>
           <li class="track">
             <span class="track-id" aria-hidden="true">V3</span>
@@ -126,37 +141,37 @@
                 <span class="clip-name">DaVinci Resolve</span>
               </div>
             </div>
-            <p class="track-note">Color grading</p>
+            <p class="track-note" data-i18n="noteColor">Color grading</p>
           </li>
         </ul>
       </div>
     </section>
 
     <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <p class="eyebrow">End card</p>
-      <h2 class="contact-title" id="contact-title">Got footage? Let's cut.</h2>
+      <p class="eyebrow" data-i18n="endCard">End card</p>
+      <h2 class="contact-title" id="contact-title" data-i18n="contactTitle">Got footage? Let's cut.</h2>
       <div class="contact-links">
-        <a class="contact-link" href="mailto:ghassan.abuuasab@gmail.com">ghassan.abuuasab@gmail.com</a>
-        <a class="contact-link" href="tel:+962771689829">+962 7 7168 9829</a>
-        <a class="contact-link" href="https://www.youtube.com/@Abuaasab" target="_blank" rel="noopener">youtube.com/@Abuaasab</a>
-        <a class="contact-link" href="https://www.instagram.com/2lzol2/" target="_blank" rel="noopener">instagram.com/2lzol2</a>
+        <a class="contact-link" href="mailto:ghassan.abuuasab@gmail.com" dir="ltr">ghassan.abuuasab@gmail.com</a>
+        <a class="contact-link" href="tel:+962771689829" dir="ltr">+962 7 7168 9829</a>
+        <a class="contact-link" href="https://www.youtube.com/@Abuaasab" target="_blank" rel="noopener" dir="ltr">youtube.com/@Abuaasab</a>
+        <a class="contact-link" href="https://www.instagram.com/2lzol2/" target="_blank" rel="noopener" dir="ltr">instagram.com/2lzol2</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>&copy; Ghassan Abuasab</span>
-    <a href="#top">Back to top</a>
+    <span data-i18n="copyright">&copy; Ghassan Abuasab</span>
+    <a href="#top" data-i18n="backToTop">Back to top</a>
   </footer>
 
   <dialog class="player" id="player" aria-labelledby="player-title">
     <div class="player-bar">
       <h2 class="player-title" id="player-title"></h2>
-      <button class="player-close" id="player-close" type="button">Close</button>
+      <button class="player-close" id="player-close" type="button" data-i18n="close">Close</button>
     </div>
     <div class="video-frame" id="player-frame"></div>
   </dialog>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
