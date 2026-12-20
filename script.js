@@ -11,28 +11,24 @@ const PROJECTS = {
   vertical: [
     {
       title: '1',
-      format: 'YouTube Short',
       duration: '0:37',
       video: 'https://www.youtube-nocookie.com/embed/ya8OjAhfYRU?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/ya8OjAhfYRU/oar2.jpg',
     },
     {
       title: '2',
-      format: 'YouTube Short',
       duration: '0:14',
       video: 'https://www.youtube-nocookie.com/embed/FN65_Uy7Yec?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/FN65_Uy7Yec/oar2.jpg',
     },
     {
       title: '3',
-      format: 'YouTube Short',
       duration: '0:20',
       video: 'https://www.youtube-nocookie.com/embed/PruQpjVu2ac?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/PruQpjVu2ac/oar2.jpg',
     },
     {
       title: '4',
-      format: 'YouTube Short',
       duration: '0:37',
       video: 'https://www.youtube-nocookie.com/embed/KJC5RUXO8DM?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/KJC5RUXO8DM/oar2.jpg',
@@ -65,7 +61,7 @@ function createCard(project, category, index) {
   const card = document.createElement('button');
   card.className = 'card';
   card.type = 'button';
-  card.setAttribute('aria-label', `Play ${project.title}, ${project.format}, ${project.duration}`);
+  card.setAttribute('aria-label', `Play ${project.title}, ${project.duration}`);
   card.addEventListener('click', () => openPlayer(project, category));
 
   const thumb = createSpan('thumb');
@@ -81,7 +77,7 @@ function createCard(project, category, index) {
   }
   thumb.append(createSpan('thumb-play'), createSpan('thumb-duration', project.duration));
 
-  card.append(thumb, createSpan('card-title', project.title), createSpan('card-format', project.format));
+  card.append(thumb, createSpan('card-title', project.title));
   item.append(card);
   return item;
 }
