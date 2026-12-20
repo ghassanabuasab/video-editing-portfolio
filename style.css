@@ -699,6 +699,14 @@ button {
   transition-delay: 0s, 0s, 0.24s;
 }
 
+.tracks .track:nth-child(4) .clip {
+  transition-delay: 0s, 0s, 0.36s;
+}
+
+.tracks .track:nth-child(5) .clip {
+  transition-delay: 0s, 0s, 0.48s;
+}
+
 .clip-mark {
   display: grid;
   flex: none;
