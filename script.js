@@ -10,25 +10,29 @@ const PLACEHOLDER_VIDEO = 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?re
 const PROJECTS = {
   vertical: [
     {
-      title: 'Short Video 1',
+      title: 'Restaurant Review',
+      format: 'Food reel · host on camera with food B-roll',
       duration: '0:37',
       video: 'https://www.youtube-nocookie.com/embed/ya8OjAhfYRU?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/ya8OjAhfYRU/oar2.jpg',
     },
     {
-      title: 'Short Video 2',
+      title: 'Dessert Shop Promo',
+      format: 'Brand reel · Arabic sweets, kitchen to plate',
       duration: '0:14',
       video: 'https://www.youtube-nocookie.com/embed/FN65_Uy7Yec?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/FN65_Uy7Yec/oar2.jpg',
     },
     {
-      title: 'Short Video 3',
+      title: 'Stay & Play Promo',
+      format: 'Venue reel · entertainment spot',
       duration: '0:20',
       video: 'https://www.youtube-nocookie.com/embed/PruQpjVu2ac?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/PruQpjVu2ac/oar2.jpg',
     },
     {
-      title: 'Short Video 4',
+      title: 'Inside the Kitchen',
+      format: 'Behind the scenes · from fresh milk to packed trays',
       duration: '0:37',
       video: 'https://www.youtube-nocookie.com/embed/KJC5RUXO8DM?rel=0',
       thumbnail: 'https://i.ytimg.com/vi/KJC5RUXO8DM/oar2.jpg',
@@ -61,7 +65,7 @@ function createCard(project, category, index) {
   const card = document.createElement('button');
   card.className = 'card';
   card.type = 'button';
-  card.setAttribute('aria-label', `Play ${project.title}, ${project.duration}`);
+  card.setAttribute('aria-label', `Play ${project.title}, ${project.format}, ${project.duration}`);
   card.addEventListener('click', () => openPlayer(project, category));
 
   const thumb = createSpan('thumb');
@@ -77,7 +81,7 @@ function createCard(project, category, index) {
   }
   thumb.append(createSpan('thumb-play'), createSpan('thumb-duration', project.duration));
 
-  card.append(thumb, createSpan('card-title', project.title));
+  card.append(thumb, createSpan('card-title', project.title), createSpan('card-format', project.format));
   item.append(card);
   return item;
 }
