@@ -73,7 +73,6 @@ const TEXT = {
     tabVertical: 'Vertical/Short-Form',
     seq2: 'Seq 02',
     aboutTitle: 'About',
-    photoAlt: 'Ghassan Abuasab at his editing desk',
     aboutLead: "I find the rhythm in the footage, then cut until nothing is left that the story doesn't need.",
     aboutBody: "I'm Ghassan Abuasab, a video editor. Watch the showreel and short-form work on this page, then get in touch about your next project.",
     stackTitle: 'Tech stack',
@@ -109,7 +108,6 @@ const TEXT = {
     tabVertical: 'فيديوهات قصيرة',
     seq2: 'مشهد 02',
     aboutTitle: 'نبذة عني',
-    photoAlt: 'غسان أبوعصب على مكتب المونتاج',
     aboutLead: 'أبحث عن إيقاع اللقطات، ثم أقصّ حتى لا يبقى إلا ما تحتاجه القصة.',
     aboutBody: 'أنا غسان أبوعصب، مونتير فيديو. شاهد الشوريل والفيديوهات القصيرة في هذه الصفحة، ثم تواصل معي بخصوص مشروعك القادم.',
     stackTitle: 'الأدوات',
@@ -147,10 +145,6 @@ function setLanguage(lang) {
   document.querySelectorAll('[data-i18n-aria]').forEach((element) => {
     element.setAttribute('aria-label', text[element.dataset.i18nAria]);
   });
-  document.querySelectorAll('[data-i18n-alt]').forEach((element) => {
-    element.alt = text[element.dataset.i18nAlt];
-  });
-
   // The button offers the other language, written in that language.
   const isArabic = lang === 'ar';
   langToggle.textContent = isArabic ? 'EN' : 'عربي';
