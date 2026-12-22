@@ -182,15 +182,6 @@ button {
   background: var(--color-purple-soft);
 }
 
-.scroll-progress {
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 2px;
-  background: var(--gradient-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
 /* Hero */
 .hero {
   position: relative;
@@ -964,7 +955,6 @@ html[lang="ar"] .showreel figcaption span:first-child {
   font-family: var(--font-display);
 }
 
-html[dir="rtl"] .scroll-progress,
 html[dir="rtl"] .thumb::before {
   transform-origin: right;
 }

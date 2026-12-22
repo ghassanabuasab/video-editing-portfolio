@@ -217,7 +217,6 @@ const playerTitle = document.getElementById('player-title');
 const playerFrame = document.getElementById('player-frame');
 const playerDescription = document.getElementById('player-description');
 const playerClose = document.getElementById('player-close');
-const scrollProgress = document.getElementById('scroll-progress');
 const tracks = document.getElementById('tracks');
 
 function createSpan(className, text) {
@@ -300,12 +299,6 @@ function openPlayer(project, category) {
   player.showModal();
 }
 
-// Scrolling fills the progress bar under the header.
-function updatePlayhead() {
-  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
-  scrollProgress.style.transform = `scaleX(${progress})`;
-}
 
 function revealTracks() {
   tracks.classList.add('will-reveal');
@@ -324,16 +317,6 @@ player.addEventListener('click', (event) => {
 // Removing the iframe stops playback when the dialog closes.
 player.addEventListener('close', () => playerFrame.replaceChildren());
 
-let playheadQueued = false;
-window.addEventListener('scroll', () => {
-  if (playheadQueued) return;
-  playheadQueued = true;
-  requestAnimationFrame(() => {
-    updatePlayhead();
-    playheadQueued = false;
-  });
-}, { passive: true });
-window.addEventListener('resize', updatePlayhead);
 
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.getElementById('showreel').play();
@@ -343,5 +326,4 @@ langToggle.addEventListener('click', () => setLanguage(currentLang === 'ar' ? 'e
 
 renderGalleries();
 if (currentLang === 'ar') setLanguage('ar');
-updatePlayhead();
 revealTracks();
