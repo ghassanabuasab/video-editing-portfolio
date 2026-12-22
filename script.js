@@ -62,6 +62,19 @@ const PROJECTS = {
       file: 'videos/orthodontic-3d.mp4',
       thumbnail: 'images/orthodontic-3d.jpg',
     },
+    {
+      title: 'The Coffee Ritual',
+      format: 'Cinematic montage · 4K, bean to espresso',
+      titleAr: 'طقوس القهوة',
+      formatAr: 'مونتاج سينمائي · 4K، من حبة البن إلى الإسبريسو',
+      description:
+        'A 4K cinematic montage that follows coffee from freshly roasted beans through pour-over, moka pot and espresso machine to the final cup. Edited to the music, with a warm, moody colour grade and macro detail shots. Filmed, edited and colour graded by me.',
+      descriptionAr:
+        'مونتاج سينمائي بدقة 4K يتتبّع القهوة من حبوب البن المحمّصة، مرورًا بالتقطير والموكا وآلة الإسبريسو، حتى الفنجان الأخير. مونتاج على إيقاع الموسيقى مع تدريج ألوان دافئ ولقطات قريبة للتفاصيل. التصوير والمونتاج وتدريج الألوان من عملي.',
+      duration: '2:39',
+      file: 'videos/coffee-4k.mp4',
+      thumbnail: 'images/coffee-4k.jpg',
+    },
   ],
 };
 
