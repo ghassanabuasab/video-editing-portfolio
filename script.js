@@ -8,7 +8,7 @@ const PLACEHOLDER_VIDEO = 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?re
 //   description: optional paragraph shown under the video when it plays (descriptionAr in Arabic)
 //   thumbnail: path or URL of a still, such as 'images/spot-01.jpg' (replaces `art`)
 //   art:       placeholder artwork, 1 to 6
-// A new category also needs a matching tab button in index.html.
+// A new category also needs a matching heading and gallery-grid in index.html.
 const PROJECTS = {
   vertical: [
     {
@@ -86,7 +86,6 @@ const TEXT = {
     showreelLabel: 'Showreel, 2 minutes 5 seconds',
     seq1: 'Seq 01',
     workTitle: 'Selected work',
-    tabsLabel: 'Filter work by category',
     tabVertical: 'Vertical/Short-Form',
     tabLandscape: 'Landscape/3D',
     seq2: 'Seq 02',
@@ -125,7 +124,6 @@ const TEXT = {
     showreelLabel: 'الشوريل، دقيقتان و5 ثوانٍ',
     seq1: 'مشهد 01',
     workTitle: 'أعمال مختارة',
-    tabsLabel: 'تصفية الأعمال حسب النوع',
     tabVertical: 'فيديوهات قصيرة',
     tabLandscape: 'أفقي/ثلاثي الأبعاد',
     seq2: 'مشهد 02',
@@ -177,13 +175,10 @@ function setLanguage(lang) {
   langToggle.setAttribute('aria-label', isArabic ? 'Read the site in English' : 'اقرأ الموقع بالعربية');
 
   try { localStorage.setItem('lang', lang); } catch (error) { /* private mode */ }
-  const activeTab = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true');
-  if (activeTab) selectCategory(activeTab);
+  renderGalleries();
 }
 
-const tabs = [...document.querySelectorAll('.tab')];
-const panel = document.getElementById('gallery-panel');
-const grid = document.getElementById('gallery-grid');
+const grids = [...document.querySelectorAll('.gallery-grid[data-category]')];
 const player = document.getElementById('player');
 const playerTitle = document.getElementById('player-title');
 const playerFrame = document.getElementById('player-frame');
@@ -230,35 +225,12 @@ function createCard(project, category, index) {
   return item;
 }
 
-function selectCategory(tab) {
-  const category = tab.dataset.category;
-
-  tabs.forEach((other) => {
-    const isActive = other === tab;
-    other.setAttribute('aria-selected', String(isActive));
-    other.tabIndex = isActive ? 0 : -1;
+// Every category is shown at once, each in its own grid.
+function renderGalleries() {
+  grids.forEach((grid) => {
+    const category = grid.dataset.category;
+    grid.replaceChildren(...PROJECTS[category].map((project, index) => createCard(project, category, index)));
   });
-
-  panel.setAttribute('aria-labelledby', tab.id);
-  grid.dataset.category = category;
-  grid.replaceChildren(...PROJECTS[category].map((project, index) => createCard(project, category, index)));
-}
-
-function moveTabFocus(event) {
-  const lastIndex = tabs.length - 1;
-  const currentIndex = tabs.indexOf(event.currentTarget);
-  const targets = {
-    ArrowRight: currentIndex === lastIndex ? 0 : currentIndex + 1,
-    ArrowLeft: currentIndex === 0 ? lastIndex : currentIndex - 1,
-    Home: 0,
-    End: lastIndex,
-  };
-
-  if (!(event.key in targets)) return;
-  event.preventDefault();
-  const nextTab = tabs[targets[event.key]];
-  selectCategory(nextTab);
-  nextTab.focus();
 }
 
 function createEmbed(project) {
@@ -311,11 +283,6 @@ function revealTracks() {
   observer.observe(tracks);
 }
 
-tabs.forEach((tab) => {
-  tab.addEventListener('click', () => selectCategory(tab));
-  tab.addEventListener('keydown', moveTabFocus);
-});
-
 playerClose.addEventListener('click', () => player.close());
 player.addEventListener('click', (event) => {
   if (event.target === player) player.close();
@@ -340,7 +307,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 langToggle.addEventListener('click', () => setLanguage(currentLang === 'ar' ? 'en' : 'ar'));
 
-selectCategory(document.getElementById('tab-vertical'));
+renderGalleries();
 if (currentLang === 'ar') setLanguage('ar');
 updatePlayhead();
 revealTracks();

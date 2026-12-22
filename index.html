@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Cairo:wght@400..900&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body id="top">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -93,14 +93,11 @@
         <h2 class="section-title" id="work-title" data-i18n="workTitle">Selected work</h2>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="Filter work by category" data-i18n-aria="tabsLabel">
-        <button class="tab" role="tab" type="button" id="tab-vertical" data-category="vertical" aria-selected="true" aria-controls="gallery-panel" data-i18n="tabVertical">Vertical/Short-Form</button>
-        <button class="tab" role="tab" type="button" id="tab-landscape" data-category="landscape" aria-selected="false" aria-controls="gallery-panel" tabindex="-1" data-i18n="tabLandscape">Landscape/3D</button>
-      </div>
+      <h3 class="gallery-heading" id="heading-landscape" data-i18n="tabLandscape">Landscape/3D</h3>
+      <ul class="gallery-grid" data-category="landscape" aria-labelledby="heading-landscape"></ul>
 
-      <div id="gallery-panel" role="tabpanel" aria-labelledby="tab-vertical">
-        <ul class="gallery-grid" id="gallery-grid"></ul>
-      </div>
+      <h3 class="gallery-heading" id="heading-vertical" data-i18n="tabVertical">Vertical/Short-Form</h3>
+      <ul class="gallery-grid" data-category="vertical" aria-labelledby="heading-vertical"></ul>
     </section>
 
     <section class="section about" id="about" aria-labelledby="about-title">
@@ -195,6 +192,6 @@
     <p class="player-description" id="player-description" hidden></p>
   </dialog>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
