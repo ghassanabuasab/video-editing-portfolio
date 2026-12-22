@@ -5,6 +5,7 @@ const PLACEHOLDER_VIDEO = 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?re
 //   video:     YouTube embed (https://www.youtube.com/embed/VIDEO_ID)
 //              or Vimeo embed (https://player.vimeo.com/video/VIDEO_ID)
 //   file:      a video file in this repo, such as 'videos/clip.mp4' (used instead of `video`)
+//   file4k:    optional 4K version of `file`, only loaded on 4K-capable screens
 //   description: optional paragraph shown under the video when it plays (descriptionAr in Arabic)
 //   thumbnail: path or URL of a still, such as 'images/spot-01.jpg' (replaces `art`)
 //   art:       placeholder artwork, 1 to 6
@@ -72,11 +73,30 @@ const PROJECTS = {
       descriptionAr:
         'مونتاج سينمائي بدقة 4K يتتبّع القهوة من حبوب البن المحمّصة، مرورًا بالتقطير والموكا وآلة الإسبريسو، حتى الفنجان الأخير. مونتاج على إيقاع الموسيقى مع تدريج ألوان دافئ ولقطات قريبة للتفاصيل. التصوير والمونتاج وتدريج الألوان من عملي.',
       duration: '2:39',
-      file: 'videos/coffee-4k.mp4',
+      file: 'videos/coffee-1080.mp4',
+      file4k: 'videos/coffee-4k.mp4',
       thumbnail: 'images/coffee-4k.jpg',
+    },
+    {
+      title: 'One Decision Changes Everything',
+      format: 'Short film · camera and lead role',
+      titleAr: 'قرار واحد يغيّر كل شيء',
+      formatAr: 'فيلم قصير · التصوير والدور الرئيسي',
+      description:
+        'A short film about a young creator at a crossroads: late nights at the edit desk, a message on his phone, and the choice that changes where his life goes next. Directed by Dr. Anas Alnajar. Filmed by me, and I play the lead role.',
+      descriptionAr:
+        'فيلم قصير عن صانع محتوى شاب أمام مفترق طرق: سهر طويل أمام طاولة المونتاج، ورسالة على هاتفه، وقرار يغيّر مسار حياته. إخراج د. أنس النجار. التصوير من عملي، وأؤدي فيه الدور الرئيسي.',
+      duration: '3:50',
+      file: 'videos/one-decision-1080.mp4',
+      thumbnail: 'images/one-decision.jpg',
     },
   ],
 };
+
+// Screens big enough to show the difference get the 4K file; everyone else
+// gets the lighter 1080p file, which starts faster and plays more smoothly.
+const WANTS_4K = Math.max(screen.width, screen.height) * (window.devicePixelRatio || 1) >= 3200
+  && !(navigator.connection && navigator.connection.saveData);
 
 // Page text in both languages. Each key matches a data-i18n (text) or
 // data-i18n-aria (aria-label) attribute in index.html.
@@ -249,7 +269,8 @@ function renderGalleries() {
 function createEmbed(project) {
   if (project.file) {
     const video = document.createElement('video');
-    video.src = project.file;
+    video.src = WANTS_4K && project.file4k ? project.file4k : project.file;
+    video.preload = 'auto';
     video.controls = true;
     video.autoplay = true;
     video.playsInline = true;
