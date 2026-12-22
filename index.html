@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Cairo:wght@400..900&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body id="top">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -95,6 +95,7 @@
 
       <div class="tabs" role="tablist" aria-label="Filter work by category" data-i18n-aria="tabsLabel">
         <button class="tab" role="tab" type="button" id="tab-vertical" data-category="vertical" aria-selected="true" aria-controls="gallery-panel" data-i18n="tabVertical">Vertical/Short-Form</button>
+        <button class="tab" role="tab" type="button" id="tab-landscape" data-category="landscape" aria-selected="false" aria-controls="gallery-panel" tabindex="-1" data-i18n="tabLandscape">Landscape/3D</button>
       </div>
 
       <div id="gallery-panel" role="tabpanel" aria-labelledby="tab-vertical">
@@ -191,8 +192,9 @@
       <button class="player-close" id="player-close" type="button" data-i18n="close">Close</button>
     </div>
     <div class="video-frame" id="player-frame"></div>
+    <p class="player-description" id="player-description" hidden></p>
   </dialog>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>

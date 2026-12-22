@@ -4,6 +4,8 @@ const PLACEHOLDER_VIDEO = 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?re
 // Your portfolio. To add real work, edit these entries:
 //   video:     YouTube embed (https://www.youtube.com/embed/VIDEO_ID)
 //              or Vimeo embed (https://player.vimeo.com/video/VIDEO_ID)
+//   file:      a video file in this repo, such as 'videos/clip.mp4' (used instead of `video`)
+//   description: optional paragraph shown under the video when it plays (descriptionAr in Arabic)
 //   thumbnail: path or URL of a still, such as 'images/spot-01.jpg' (replaces `art`)
 //   art:       placeholder artwork, 1 to 6
 // A new category also needs a matching tab button in index.html.
@@ -46,6 +48,21 @@ const PROJECTS = {
       thumbnail: 'https://i.ytimg.com/vi/KJC5RUXO8DM/oar2.jpg',
     },
   ],
+  landscape: [
+    {
+      title: 'Orthodontic Treatment',
+      format: '3D animation · before and after, braces to final smile',
+      titleAr: 'علاج تقويم الأسنان',
+      formatAr: 'أنيميشن ثلاثي الأبعاد · قبل وبعد، من التقويم إلى الابتسامة النهائية',
+      description:
+        'A 3D animation for an orthodontic clinic. It opens on crowded, rotated teeth, shows the braces moving them into line, and lands on the final aligned smile. Modelling, animation, lighting, titles and edit by me.',
+      descriptionAr:
+        'أنيميشن ثلاثي الأبعاد لعيادة تقويم أسنان. يبدأ بأسنان متزاحمة وملتوية، ثم يُظهر التقويم وهو يعيدها إلى مكانها، وينتهي بابتسامة مستقيمة. النمذجة والتحريك والإضاءة والعناوين والمونتاج من عملي.',
+      duration: '0:16',
+      file: 'videos/orthodontic-3d.mp4',
+      thumbnail: 'images/orthodontic-3d.jpg',
+    },
+  ],
 };
 
 // Page text in both languages. Each key matches a data-i18n (text) or
@@ -71,6 +88,7 @@ const TEXT = {
     workTitle: 'Selected work',
     tabsLabel: 'Filter work by category',
     tabVertical: 'Vertical/Short-Form',
+    tabLandscape: 'Landscape/3D',
     seq2: 'Seq 02',
     aboutTitle: 'About',
     aboutLead: "I find the rhythm in the footage, then cut until nothing is left that the story doesn't need.",
@@ -109,6 +127,7 @@ const TEXT = {
     workTitle: 'أعمال مختارة',
     tabsLabel: 'تصفية الأعمال حسب النوع',
     tabVertical: 'فيديوهات قصيرة',
+    tabLandscape: 'أفقي/ثلاثي الأبعاد',
     seq2: 'مشهد 02',
     aboutTitle: 'نبذة عني',
     aboutLead: 'أبحث عن إيقاع اللقطات، ثم أقصّ حتى لا يبقى إلا ما تحتاجه القصة.',
@@ -168,6 +187,7 @@ const grid = document.getElementById('gallery-grid');
 const player = document.getElementById('player');
 const playerTitle = document.getElementById('player-title');
 const playerFrame = document.getElementById('player-frame');
+const playerDescription = document.getElementById('player-description');
 const playerClose = document.getElementById('player-close');
 const scrollProgress = document.getElementById('scroll-progress');
 const tracks = document.getElementById('tracks');
@@ -241,7 +261,17 @@ function moveTabFocus(event) {
   nextTab.focus();
 }
 
-function openPlayer(project, category) {
+function createEmbed(project) {
+  if (project.file) {
+    const video = document.createElement('video');
+    video.src = project.file;
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    if (project.thumbnail) video.poster = project.thumbnail;
+    return video;
+  }
+
   const url = new URL(project.video || PLACEHOLDER_VIDEO);
   url.searchParams.set('autoplay', '1');
 
@@ -251,10 +281,16 @@ function openPlayer(project, category) {
   iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   iframe.referrerPolicy = 'strict-origin-when-cross-origin';
   iframe.allowFullscreen = true;
+  return iframe;
+}
 
+function openPlayer(project, category) {
+  const description = localized(project, 'description');
   playerTitle.textContent = localized(project, 'title');
+  playerDescription.textContent = description || '';
+  playerDescription.hidden = !description;
   player.dataset.category = category;
-  playerFrame.replaceChildren(iframe);
+  playerFrame.replaceChildren(createEmbed(project));
   player.showModal();
 }
 
